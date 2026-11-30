@@ -27,6 +27,7 @@ export const schedule = [
   {
     time: "09:20–09:56",
     title: "Oral Session 1 · Agent Safety & Oversight",
+    hosts: ["Sophia Gao"],
     talks: [
       { time: "09:20–09:32", paperId: "IAB-074", presenter: "Sean Lim" },
       { time: "09:32–09:38", paperId: "IAB-032", presenter: "David Guzman Piedrahita", format: "Remote" },
@@ -72,6 +73,7 @@ export const schedule = [
   {
     time: "14:00–14:36",
     title: "Oral Session 2 · Reasoning, Attribution & Human Interpretation",
+    hosts: ["Jay Huang"],
     talks: [
       { time: "14:00–14:12", paperId: "IAB-083", presenter: "Kyungyoon Jung", format: "In person" },
       {

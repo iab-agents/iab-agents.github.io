@@ -9,7 +9,8 @@ export default function PersonCard({ person, variant = 'default' }) {
       <div className="name">
         <a href={person.url} target="_blank" rel="noopener noreferrer">
           {person.name}
-        </a>
+        </a>{' '}
+        {person.tentative && <span className="person-status">(tentative)</span>}
       </div>
       <div className="affil">{person.affiliation}</div>
       <div className="focus">{person.focus}</div>

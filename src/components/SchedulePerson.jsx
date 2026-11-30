@@ -33,7 +33,7 @@ export default function SchedulePerson({ name, url }) {
   return (
     <Tag className="schedule-person" {...linkProps}>
       <Avatar name={name} avatar={profile?.avatar ?? initials} decorative />
-      <span>{name}</span>
+      <span>{name}{profile?.tentative && ' (tentative)'}</span>
     </Tag>
   );
 }

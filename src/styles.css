@@ -582,6 +582,14 @@ section .lead {
   font-weight: 700;
 }
 
+.person-card .person-status {
+  display: inline-block;
+  color: var(--text-secondary);
+  font-size: var(--type-meta);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 .person-card .affil,
 .speaker-note {
   margin-top: 0.1rem;

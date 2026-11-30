@@ -266,7 +266,7 @@ function Schedule() {
                   {session.rsvpUrl && <p><a href={session.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP on Luma</a></p>}
                   {session.hosts && (
                     <p>
-                      Co-moderators · {session.hosts.map((name, index) => (
+                      {session.hosts.length === 1 ? 'Host' : 'Co-moderators'} · {session.hosts.map((name, index) => (
                         <span key={name}>
                           {index > 0 && ' and '}
                           <SchedulePerson name={name} />
