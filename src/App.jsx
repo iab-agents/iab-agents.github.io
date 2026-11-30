@@ -1,18 +1,21 @@
-import { Children, Fragment, useEffect, useState } from 'react';
+import { Children, useEffect, useState } from 'react';
 import abakaLogo from '../img/abaka-logo.svg';
 import contraLabsLogo from '../img/contra-labs.png';
 import deepmindLogo from '../img/google-deepmind.png';
 import googleLogo from '../img/google.png';
 import heroImage from '../img/hero.png';
 import salesforceLogo from '../img/Salesforce-Logo.png';
-import FlameIcon from './components/FlameIcon';
+import CommitteeList from './components/CommitteeList';
 import Footer from './components/Footer';
 import Navigation from './components/Navigation';
 import PeopleList from './components/PeopleList';
 import PersonCard from './components/PersonCard';
+import SchedulePerson from './components/SchedulePerson';
 import TopicIcon from './components/TopicIcon';
+import paperFullTextUrl from './data/paperFullTextUrl';
 import { getPeopleByRole, PERSON_ROLE } from './data/peopleRepository';
 import {
+  acceptedPapers,
   advisors,
   cfpCategories,
   competitionCfpUrl,
@@ -31,7 +34,6 @@ import {
   submissionDeadlineLabel,
   submissionDeadlineWas,
   submissionFormats,
-  topics,
   xUrl,
 } from './data/siteData';
 
@@ -46,26 +48,19 @@ function Hero() {
         <div className="hero-eyebrow">The First Workshop on</div>
         <h1>Interpreting Agent Behavior</h1>
         <div className="subtitle">Human-Centered Interpretation for Understanding Agents, Humans, and Interaction</div>
-        <div className="venue-line">
-          <div className="venue-place">
-            <strong>
-              <a href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener noreferrer">NeurIPS 2026</a>
-            </strong>
-            <span className="venue-divider" aria-hidden="true">·</span>
-            <span className="venue-location venue-location--full">International Convention Centre, Sydney, Australia</span>
-            <span className="venue-location venue-location--short">ICC Sydney, Australia</span>
+        <div className="event-details">
+          <p className="event-when">
+            <time className="event-date" dateTime="2026-12-12">Sat, 12 Dec 2026</time>
+            <span className="event-hours">
+              <time dateTime="2026-12-12T08:00:00+11:00">08:00</time>–<time dateTime="2026-12-12T17:00:00+11:00">17:00</time> AEDT
+            </span>
+          </p>
+          <p className="event-place">ICC Sydney, Australia · Rooms C3.4 &amp; C3.5</p>
+          <div className="event-links">
+            <a href="https://neurips.cc/virtual/2026/loc/sydney/workshop/137495">Official NeurIPS page</a>
+            <a href="/accepted-papers/">Accepted papers</a>
+            <span>iab-workshop@googlegroups.com</span>
           </div>
-          <span className="venue-date">December 12, 2026, 8:00 a.m. – 5:00 p.m. AEDT</span>
-        </div>
-        <div className="hero-actions">
-          <a className="hero-btn hero-btn--primary" href="#cfp">
-            <FlameIcon />
-            Call for Papers
-          </a>
-          <a className="hero-btn" href="#competition">
-            <FlameIcon />
-            Call for Competition Papers
-          </a>
         </div>
         <Countdown variant="hero" />
       </div>
@@ -75,35 +70,37 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about">
+    <section id="about" aria-labelledby="about-heading">
       <div className="container">
-        <div className="about-hook" aria-label="Why interpreting agent behavior matters">
-          <p className="line">Agents now run for hours, even days, to finish a single task.</p>
-          <p className="line">Along the way they <em>plan, reason, use tools, and recover from errors</em>.</p>
-          <p className="line">Every run leaves behind vast behavioral data: logs and interaction traces.</p>
-          <p className="line">Yet we still lack the vocabulary, methods, and tools to <em>make sense of it at scale</em>.</p>
-          <p className="line">Humans cannot read through thousands of log entries.</p>
-          <p className="line">They need patterns, summaries, and explanations, in other words <em>interpretation</em>.</p>
-          <p className="line">But we do not yet know how to <em>generate it at scale</em>.</p>
-          <p className="line">Our aim with <em>IAB</em> is to turn agent runtime data into human understanding of what agents do and how humans work with them.</p>
-        </div>
-        <div className="about-content">
-          <p>
-            Commercial autonomous agents such as Claude and Codex now run for hours or even days to complete tasks, and along the way they plan, reason, use tools, recover from errors, coordinate with subagents, and communicate with users. We use the word <em>behavior</em>, as in the study of human behavior, for everything that happens during a run, across <span className="uline">three levels: what agents do and how they do it, what humans do in response, and how the two work together</span> through instructions and corrections. All three leave rich data behind, such as execution logs and interaction traces. Yet this data is read mostly for outcomes: benchmarks tell us <em>whether</em> an agent succeeds, <span className="uline">but not <em>what</em> it did or <em>how</em> it did it</span>.
-          </p>
-          <p>
-            Understanding <em>what</em> and <em>how</em> is what people actually need. It lets agent developers and model trainers debug failures, compare architectures, and filter training data; it lets agent users and deployment engineers watch production agents to understand safety, cost, and reliability risks. For agentic models, the trajectory is both the training data and what the reward scores. Interpreting it therefore sits inside the training loop, deciding which rollouts are safe to reinforce and flagging reward that reflects a verifier exploit rather than real skill. But the field still <span className="uline">lacks the vocabulary, methods, and tools to describe and analyze agent behavior at scale</span>. Humans cannot read through thousands of log entries; they need patterns, summaries, and explanations, in other words <span className="uline"><em>interpretation</em></span>, and we do not yet know how to scale it.
-          </p>
-          <p>
-            <strong>IAB works toward an interpretive science of agent behavior.</strong> It treats behavior across these three levels as the object of study and proceeds in two steps: first gathering the community to identify the problem space and emerging challenges, then bringing the broad set of methods that social scientists have developed, such as grounded theory, qualitative analysis, error analysis, corpus analysis, trace analysis, and red-teaming, to read meaning from this data, discover categories from it, and count them. <span className="uline">IAB bridges two communities: social science and HCI contribute the interpretation methods, while AI contributes the problem space</span> of evaluation, governance, alignment, and responsible AI.
-          </p>
-          <p className="paper-callout">
-            Read our recent paper{' '}
-            <a href="https://arxiv.org/abs/2605.13625" target="_blank" rel="noopener noreferrer">
-              “How to Interpret Agent Behavior”
-            </a>.
-          </p>
-        </div>
+        <h2 id="about-heading">About the Workshop</h2>
+        <p className="about-intro">
+          Commercial autonomous agents such as Claude and Codex now run for hours or even days to complete tasks, and along the way they show complex behavior: they plan, reason, use tools, recover from errors, coordinate with subagents, and communicate with users.
+          We use the word behavior, as in the study of human behavior, for the full range of what an agent does during runtime.
+          This behavior spans three levels: what agents do and how they do it (decomposing tasks, deciding under uncertainty), what people do in response (instructing, verifying, stepping in), and how the two work together through instructions and corrections.
+          All three levels are generating vast behavioral data such as execution logs and interaction traces.
+        </p>
+        <p className="about-intro">
+          Yet existing approaches read this data largely for outcomes, not through a behavior lens: benchmarks tell us whether an agent succeeds or fails, but not what it did or how it did it.
+          Understanding what and how is what people actually need.
+          It lets agent developers and model trainers debug failures, compare architectures, and filter training data.
+          It lets agent users and deployment engineers watch production agents to understand safety, cost, and reliability risks.
+        </p>
+        <p className="about-intro">
+          Our purpose with IAB is to identify the emerging problem spaces and challenges, pushing the community towards building this missing layer between raw behavioral data and meaningful human <em>oversight</em>: debugging, governance, and calibrated trust all depend on first understanding what an agent did and how.
+        </p>
+        <p className="about-intro">
+          <strong>Understanding behavior at scale.</strong> The field lacks the vocabulary, methods, and tools to describe and analyze agent runtime behavior, even though the data is already here: the reasoning trajectories and traces produced while agents run.
+          Early work has used grounded theory to interpret failure modes by hand, but failure is only one kind of behavior among many, alongside success, hesitation, and recovery. Understanding the full range means reading the running trajectories themselves, which are unstructured and large-scale.
+          Humans cannot read through thousands of log entries; they need patterns, summaries, and explanations, in other words, <em>interpretation</em>. And even when we interpret by hand, we do not yet know how to scale it.
+        </p>
+        <p className="about-intro">
+          <strong>What IAB does.</strong> IAB therefore works <em>toward an interpretive science of agent behavior</em>. It treats behavior across these three levels as the object of study, and proceeds in two steps: first gathering the community to identify the problem space and emerging challenges within the domain. To analyze behavior, IAB uses the broad set of methods that social scientists have developed, such as grounded theory (refined over more than sixty years), to read meaning from data, discover categories from it, and then count them (taxonomies, frequencies, inter-rater reliability). IAB welcomes various methods that helps us understand behavior.
+        </p>
+        <a id="workshop-paper" className="about-paper" href="https://arxiv.org/abs/2605.13625"
+          target="_blank" rel="noopener noreferrer">
+          <span>Read our NeurIPS 2026 paper</span>
+          <cite>How to Interpret Agent Behavior</cite>
+        </a>
       </div>
     </section>
   );
@@ -135,6 +132,22 @@ function News() {
       <div className="container">
         <h2>News</h2>
         <NewsList>
+          <li>
+            <span className="date">Nov 30, 2026</span>
+            <span>The <a href="/accepted-papers/">Accepted Papers</a> and <a href="/committee/">Program Committee &amp; Reviewers</a> pages are now available.</span>
+          </li>
+          <li>
+            <span className="date">Nov 30, 2026</span>
+            <span>The <a href="#schedule">schedule</a> now includes the final list of eight papers selected for oral presentation across two sessions.</span>
+          </li>
+          <li>
+            <span className="date">Nov 30, 2026</span>
+            <span>The <a href="#schedule">workshop schedule</a> for Saturday, December 12 is now available. All times are in Sydney local time.</span>
+          </li>
+          <li>
+            <span className="date">Nov 30, 2026</span>
+            <span>We’ve updated the <a href="#speakers">invited speaker lineup</a> to accommodate NeurIPS’ one-hour cap on remote talks and changes to speakers’ travel plans.</span>
+          </li>
           <li>
             <span className="date">Oct 3, 2026</span>
             <span>NeurIPS 2026 tickets are sold out, but one registration spot is reserved for each accepted workshop paper. See <a href="#faq-registration">how to register</a> in our Q&amp;A.</span>
@@ -216,28 +229,6 @@ function News() {
   );
 }
 
-function Scope() {
-  return (
-    <section id="topics" className="alt">
-      <div className="container">
-        <h2>Scope</h2>
-        <p className="lead">IAB studies agent behavior at three levels: the agent, the human, and their interaction. At each level we ask what happens and how.</p>
-        <div className="topics-grid">
-          {topics.map((topic) => (
-            <article className="topic-card" key={topic.type}>
-              <h3>
-                <TopicIcon type={topic.type} color={topic.color} />
-                <span><span style={{ color: topic.color }}>{topic.label}</span>: {topic.question}</span>
-              </h3>
-              <ul>{topic.items.map((item) => <li key={item}>{item}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Speakers() {
   return (
     <section id="speakers" className="alt">
@@ -254,112 +245,145 @@ function Speakers() {
   );
 }
 
+const papersById = new Map(acceptedPapers.map((paper) => [paper.id, paper]));
+
 function Schedule() {
   return (
     <section id="schedule">
       <div className="container">
-        <h2>Schedule <span className="status-pill">Tentative</span></h2>
-        <p className="lead">Full-day workshop with keynotes, paper presentations, posters, and a panel discussion. The program below is tentative and subject to change. All times are in AEDT.</p>
-        <div className="schedule-list">
-          {schedule.map((item) => (
-            <div className={`sch${item.break ? ' brk' : ''}`} key={`${item.time}-${item.title}`}>
-              <span className="sch-time">{item.time}</span>
-              <span className="sch-desc">
-                {item.title}{' '}
-                {Array.isArray(item.emphasis)
-                  ? item.emphasis.map((name, index) => (
-                      <Fragment key={name}>
-                        <strong>{name}</strong>{index < item.emphasis.length - 1 && ', '}
-                      </Fragment>
-                    ))
-                  : item.emphasis && <strong>{item.emphasis}</strong>}{' '}
-                {item.suffix && <span>{item.suffix} </span>}
-                {item.meta && <em>{item.meta}</em>}
-              </span>
-            </div>
+        <h2>Schedule</h2>
+        <ol className="schedule-list" role="list" aria-label="Workshop schedule">
+          {schedule.map((session) => (
+            <li key={session.time}>
+              <div className="sch">
+                <span className="sch-time">{session.time}</span>
+                <div className="sch-desc">
+                  <strong>
+                    {session.title}
+                    {session.speaker && <> · <SchedulePerson name={session.speaker} /></>}
+                  </strong>
+                  {session.format && <span className="sch-meta"> · {session.format}</span>}
+                  {session.rsvpUrl && <p><a href={session.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP on Luma</a></p>}
+                  {session.hosts && (
+                    <p>
+                      Co-moderators · {session.hosts.map((name, index) => (
+                        <span key={name}>
+                          {index > 0 && ' and '}
+                          <SchedulePerson name={name} />
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {session.panelists && (
+                    <p>
+                      Panelists · {session.panelists.map(({ name, affiliation, url }, index) => (
+                        <span key={name}>
+                          {index > 0 && ', '}
+                          <SchedulePerson name={name} url={url} /> ({affiliation})
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {session.detail && <p>{session.detail}</p>}
+                  {session.abstract && (
+                    <details className="keynote-details" open>
+                      <summary>Abstract and speaker bio</summary>
+                      <p>{session.abstract}</p>
+                      <p><strong>Speaker bio.</strong> {session.bio}</p>
+                    </details>
+                  )}
+                </div>
+              </div>
+              {session.talks && (
+                <ol className="sch-talks" role="list" aria-label={session.title}>
+                  {session.talks.map((talk) => {
+                    const paper = papersById.get(talk.paperId);
+                    const firstAuthor = talk.firstAuthorUrl && paper?.authors?.split(',')[0].trim();
+                    const details = [talk.format, talk.timePending && 'Time to be confirmed'].filter(Boolean).join(' · ');
+                    return (
+                      <li className="sch" key={talk.paperId}>
+                        <span className="sch-time">{talk.time}</span>
+                        <div className="sch-desc">
+                          <a
+                            href={paperFullTextUrl(paper?.forumUrl) ?? `/accepted-papers/#${talk.paperId}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {paper?.title ?? talk.paperId}
+                          </a>
+                          <p className="sch-meta">
+                            {talk.presenter && <SchedulePerson name={talk.presenter} />}
+                            {firstAuthor && <SchedulePerson name={firstAuthor} url={talk.firstAuthorUrl} />}
+                            {(talk.presenter || firstAuthor) && details && ' · '}
+                            {details}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
 }
 
-function CfpCategoryItem({ category }) {
-  const { name, description, examples } = category;
-  return (
-    <li>
-      <strong>{name}:</strong> {description}
-      {examples?.length ? (
-        <ul className="eg-list">
-          {examples.map((example) => <li key={example}>{example}</li>)}
-        </ul>
-      ) : null}
-    </li>
-  );
-}
-
 function CallForPapers() {
   return (
-    <section id="cfp">
+    <section id="cfp" className="cfp" aria-labelledby="cfp-title">
       <div className="container">
-        <h2>Call for Papers</h2>
+        <h2 id="cfp-title">Call for Papers</h2>
+        <h3 id="topics">Scope</h3>
+        <p>We invite non-archival submissions on what agents do during a run, how people respond, and how the two work together. We are interested in how agents plan, reason, use tools, and recover from failures. What behaviors emerge when agents work alone or with other agents? How do the model, prompt, harness, skills, and overall agent design shape those behaviors?</p>
+        <p>We also welcome studies of how people communicate their goals, monitor a run, verify outputs, and decide when to rely on an agent or step in to correct it. Interaction traces can show how these patterns vary across tasks, how people and agents develop a shared understanding of a goal, and how they recover when that understanding breaks down.</p>
 
-        <h3 className="cfp-heading">Topics</h3>
-        <p className="lead">We call for non-archival submissions on understanding agent behavior. Work can address any level of our <a href="#topics">Scope</a> (what agents do, what humans do in response, or how the two interact). Specific topics include, but are not limited to:</p>
-        <ul className="lead-list">
-          {cfpCategories.map((category) => <CfpCategoryItem key={category.name} category={category} />)}
-        </ul>
-        <p className="lead">We also welcome negative results and methodological position papers. NeurIPS-rejected papers may be resubmitted with their reviews, and we will decide on acceptance ourselves. NeurIPS-accepted papers that want more visibility are also welcome to resubmit with their reviews.</p>
+        <h3 id="cfp-topics">Topics and contributions</h3>
+        <p>Contributions may address any part of the <a href="#topics">workshop scope</a>. We welcome negative results and methodological position papers alongside the examples below.</p>
+        {cfpCategories.map(({ name, description, examples }) => (
+          <div key={name}>
+            <h4>{name}</h4>
+            <p>{description}</p>
+            {examples?.length > 0 && <ul>{examples.map((example) => <li key={example}>{example}</li>)}</ul>}
+          </div>
+        ))}
 
-        <h3 className="cfp-heading">Submission Format</h3>
-        <div className="cfp-formats">
+        <div id="competition">
+          <h4 id="competition-title">Call for Competition Papers</h4>
+          <p id="competition-papers">
+            Participants in the <a id="glee-competition" href={competitionUrl} target="_blank" rel="noopener noreferrer">GLEE competition</a> may submit a <strong>four-page paper</strong> on their agent, approach, and findings from bargaining, negotiation, or persuasion games. Each paper must include an <strong id="behavior-analysis-requirement" className="competition-requirement">Agent Behavior Analysis</strong> section describing how the agent behaved, whether its behavior matched the design, and how the authors checked. Accepted papers will be presented as posters at the IAB Workshop at NeurIPS 2026 and are eligible for the Best Competition Paper Award. See the <a href={competitionCfpUrl} target="_blank" rel="noopener noreferrer">submission guidelines</a> and submit through <a href={competitionOpenReviewUrl} target="_blank" rel="noopener noreferrer">OpenReview</a>.
+          </p>
+        </div>
+
+        <h3 id="submission-format">Submission format</h3>
+        <ul>
           {submissionFormats.map(([title, description]) => (
-            <article className="cfp-box" key={title}><h4>{title}</h4><p>{description}</p></article>
+            <li key={title}><strong>{title}.</strong> {description}</li>
           ))}
-          <article className="cfp-box">
-            <h4>Review Process</h4>
-            <p>NeurIPS-style formatting, double-blind review, submission site: <a href={openReviewUrl} target="_blank" rel="noopener noreferrer">OpenReview</a>.</p>
-          </article>
-        </div>
-        <div className="cfp-tracks">
-          <article className="cfp-box">
-            <h4>{neuripsReviewTrack.title}</h4>
-            <p>{neuripsReviewTrack.intro}</p>
-            <span className="track-due">{neuripsReviewTrack.due}</span>
-            <p>{neuripsReviewTrack.body}</p>
-          </article>
-        </div>
+        </ul>
+        <p>Use NeurIPS-style formatting and submit through <a href={openReviewUrl} target="_blank" rel="noopener noreferrer">OpenReview</a> for double-blind review.</p>
 
-        <h3 className="cfp-heading">Important Dates</h3>
-        <table className="dates-table">
-          <tbody>
-            {importantDates.map(({ label, value, was, key }) => (
-              <tr key={label} className={key ? 'key' : undefined}>
-                <td>{label}</td>
-                <td>{was && <s className="date-was">{was}</s>}{was && ' '}{value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h3 id="important-dates">Important dates</h3>
+        <ul>
+          {importantDates.map(({ label, value, was }) => (
+            <li key={label}><strong>{value}</strong> — {label}{was && <> (previously <s>{was}</s>)</>}</li>
+          ))}
+        </ul>
 
-        <h3 className="cfp-heading">Ethics and LLM Usage</h3>
-        <p className="lead">
-          {ethicsNote.body}{' '}
-          <a href={ethicsNote.url} target="_blank" rel="noopener noreferrer">{ethicsNote.linkText}</a> for details.
-        </p>
+        <h3 id="neurips-reviews">{neuripsReviewTrack.title}</h3>
+        <p>{neuripsReviewTrack.intro} We welcome both NeurIPS-accepted and NeurIPS-rejected papers and make our own acceptance decisions.</p>
+        <p>{neuripsReviewTrack.body} <strong>{neuripsReviewTrack.due}</strong></p>
 
-        <h3 className="cfp-heading">Awards</h3>
-        <p className="lead">With our sponsors' support, we will present four awards at the workshop:</p>
-        <table className="dates-table">
-          <tbody>
-            {paperAwards.map(([label, prize]) => (
-              <tr key={label}>
-                <td>{label}</td>
-                <td>{prize}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h3 id="cfp-ethics">Ethics and LLM usage</h3>
+        <p>{ethicsNote.body}{' '}<a href={ethicsNote.url} target="_blank" rel="noopener noreferrer">{ethicsNote.linkText}</a> for details.</p>
+
+        <h3 id="cfp-awards">Awards</h3>
+        <p>With our sponsors’ support, we will present four awards at the workshop.</p>
+        <ul>
+          {paperAwards.map(([label, prize]) => <li key={label}>{label} — {prize}</li>)}
+        </ul>
       </div>
     </section>
   );
@@ -388,13 +412,7 @@ function Countdown({ variant }) {
     return () => clearInterval(timer);
   }, []);
 
-  if (!left) {
-    return (
-      <div className={className}>
-        <div className="cd-label">Submissions are closed<strong>The deadline has passed.</strong></div>
-      </div>
-    );
-  }
+  if (!left) return null;
 
   return (
     <div className={className}>
@@ -408,24 +426,6 @@ function Countdown({ variant }) {
         ))}
       </div>
     </div>
-  );
-}
-
-function Competition() {
-  return (
-    <section id="competition">
-      <div className="container">
-        <h2>Competition &amp; Call for Competition Papers</h2>
-        <p className="lead"><a href={competitionUrl} target="_blank" rel="noopener noreferrer">GLEE (Games in Language-based Economic Environments)</a> is the official competition of the IAB Workshop at NeurIPS 2026. It evaluates AI agents in multi-turn bargaining, negotiation, and persuasion games, where success requires natural-language communication, strategic reasoning, adaptation to other players, and effective economic decision-making.</p>
-        <p className="lead">Participants can build an autonomous agent that plays live through the GLEE API, or compete in the human track directly through the web interface. Agents and humans play online in a shared pool from August 1–29, 2026 (AoE), with a total prize pool of $6,000: $5,000 for the agent track and $1,000 for the human track.</p>
-        <p className="lead">Participants may also submit a <strong>four-page competition paper</strong> describing their agent, approach, and findings. Accepted papers will be presented at the IAB Workshop at NeurIPS 2026, with a <strong>poster session</strong> and a <strong>Best Competition Paper Award</strong>. See the <a href={competitionCfpUrl} target="_blank" rel="noopener noreferrer">Call for Competition Papers</a> for details, and submit through the <a href={competitionOpenReviewUrl} target="_blank" rel="noopener noreferrer">Competition Paper Track on OpenReview</a>.</p>
-        <div className="special-track">
-          <h4>Required section: <span className="st-hl">Agent Behavior Analysis</span></h4>
-          <p>We require every competition paper to include an Agent Behavior Analysis section. Report how your agent actually behaved across the games it played, whether that behavior matches what you designed it to do, and how you made sure of that alignment.</p>
-        </div>
-        {/* <p className="lead">Please see more information here: <a href={competitionUrl} target="_blank" rel="noopener noreferrer">{competitionUrl}</a></p> */}
-      </div>
-    </section>
   );
 }
 
@@ -447,10 +447,10 @@ function Organizers() {
           <p className="adv-note">We thank our team members who help us run the competition.</p>
           {competitionTeam.length ? <PeopleList people={competitionTeam} linked /> : <p>To be announced</p>}
         </div>
-        <div className="adv">
+        <div className="adv" id="pc-reviewers">
           <h3>Program Committee &amp; Reviewers</h3>
           <p className="adv-note">We thank our program committee members and reviewers from many different communities.</p>
-          <a className="page-link" href="/committee/">See the program committee and reviewers →</a>
+          <CommitteeList />
         </div>
       </div>
     </section>
@@ -507,9 +507,9 @@ function SponsorStrip() {
   );
 }
 
-function FaqItem({ id, question, children, open }) {
+function FaqItem({ question, children }) {
   return (
-    <details id={id} className="faq-item" open={open}>
+    <details className="faq-item">
       <summary>{question}</summary>
       {children}
     </details>
@@ -541,8 +541,8 @@ function Faq() {
           <FaqItem question="Where do competition papers go?">
             <p>To the separate <a href={competitionOpenReviewUrl} target="_blank" rel="noopener noreferrer">Competition Paper Track on OpenReview</a>, with an “Agent Behavior Analysis” section. Those papers are eligible for the Best Competition Paper Award. See the <a href={competitionCfpUrl} target="_blank" rel="noopener noreferrer">competition call for papers</a> for details.</p>
           </FaqItem>
-          <FaqItem id="faq-registration" open question="NeurIPS tickets are sold out. How do I register for the IAB workshop at NeurIPS?">
-            <p>Regular tickets for NeurIPS 2026 have sold out. However, one registration spot is reserved for each accepted workshop paper. The spot goes to whichever author on the paper registers first. Reserved spots will open once the accepted papers are officially entered into the NeurIPS system. We are working on this now, and it may take several days.</p>
+          <FaqItem question="NeurIPS tickets are sold out. How do I register for the IAB workshop at NeurIPS?">
+            <p id="faq-registration">Regular tickets for NeurIPS 2026 have sold out. However, one registration spot is reserved for each accepted workshop paper. The spot goes to whichever author on the paper registers first. Reserved spots will open once the accepted papers are officially entered into the NeurIPS system. We are working on this now, and it may take several days.</p>
           </FaqItem>
           <FaqItem question="What if I cannot attend the workshop in person?">
             <p>Our aim is simply to bring the community together to share recent work. If no one can make it you should still try to ask someone you know going in person to put up your poster. So that others may contact you if they are interested in your work. There is no publication fee for the workshop.</p>
@@ -565,9 +565,7 @@ export default function App() {
         <About />
         <SponsorStrip />
         <News />
-        <Scope />
         <CallForPapers />
-        <Competition />
         <Speakers />
         <Schedule />
         <Organizers />

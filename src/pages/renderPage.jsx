@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation';
 import '../styles.css';
 
 // Mounts a sub page with the same nav and footer as the main page.
-export default function renderPage(path, { eyebrow, title, children }) {
+export default function renderPage(path, { eyebrow, title, headerLinks, children }) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <Navigation currentPage={path} />
@@ -14,6 +14,7 @@ export default function renderPage(path, { eyebrow, title, children }) {
           <div className="container">
             <div className="hero-eyebrow">{eyebrow}</div>
             <h1>{title}</h1>
+            {headerLinks}
           </div>
         </header>
         {children}

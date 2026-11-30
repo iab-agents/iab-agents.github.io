@@ -11,10 +11,10 @@ function getInitials(name) {
 }
 
 function InitialsAvatar({ value, sourceType = AVATAR_TYPE.INITIALS }) {
-  return <div className="initials" data-avatar-type={sourceType} aria-hidden="true">{value}</div>;
+  return <span className="initials" data-avatar-type={sourceType} aria-hidden="true">{value}</span>;
 }
 
-export default function Avatar({ avatar, name }) {
+export default function Avatar({ avatar, name, decorative = false }) {
   const [imageFailed, setImageFailed] = useState(false);
   const fallback = avatar.value || getInitials(name);
 
@@ -26,7 +26,7 @@ export default function Avatar({ avatar, name }) {
       ) : (
         <img
           src={avatar.src}
-          alt={name}
+          alt={decorative ? '' : name}
           loading="lazy"
           data-avatar-type={avatar.type}
           onError={() => setImageFailed(true)}

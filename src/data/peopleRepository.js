@@ -1,4 +1,3 @@
-import beenImage from '../../img/been.png';
 import bowenImage from '../../img/bowen.jpg';
 import boyuanImage from '../../img/boyuan.jpg';
 import jentseImage from '../../img/jentse.jpg';
@@ -6,7 +5,7 @@ import kaiserImage from '../../img/kaiser.jpg';
 import katherineImage from '../../img/katherine.jpg';
 import kunImage from '../../img/kun.jpg';
 import marcImage from '../../img/marc.jpg';
-import nancyImage from '../../img/nancy.jpg';
+import zhaofengImage from '../../img/zhaofeng.jpg';
 
 export const AVATAR_TYPE = Object.freeze({
   LOCAL: 'local',
@@ -44,15 +43,6 @@ const people = [
       type: AVATAR_TYPE.REMOTE,
       src: 'https://cs.stanford.edu/~diyiy/img/Diyi_Yang.jpg',
     },
-  },
-  {
-    id: 'been-kim',
-    roles: [PERSON_ROLE.SPEAKER],
-    name: 'Been Kim',
-    url: 'https://beenkim.github.io/',
-    affiliation: 'Google DeepMind',
-    focus: 'Agentic Interpretability',
-    avatar: { type: AVATAR_TYPE.LOCAL, src: beenImage },
   },
   {
     id: 'marc-alexandre-cote',
@@ -94,24 +84,37 @@ const people = [
     avatar: { type: AVATAR_TYPE.LOCAL, src: kunImage },
   },
   {
-    id: 'nancy-f-chen',
+    id: 'ziang-xiao',
+    roles: [PERSON_ROLE.SPEAKER, PERSON_ROLE.ADVISOR],
+    name: 'Ziang Xiao',
+    url: 'https://www.cs.jhu.edu/faculty/ziang-xiao/',
+    affiliation: 'Johns Hopkins University',
+    focus: 'Human-AI Interaction',
+    avatar: {
+      type: AVATAR_TYPE.REMOTE,
+      src: 'https://www.cs.jhu.edu/wp-content/uploads/2022/11/Ziang-Xiao-square-1.jpeg',
+    },
+  },
+  {
+    id: 'zhaofeng-wu',
     roles: [PERSON_ROLE.SPEAKER],
-    name: 'Nancy F. Chen',
-    url: 'https://sites.google.com/site/nancyfchen/bio',
-    affiliation: 'A*STAR Singapore',
-    focus: 'Multimodal Generative AI',
-    avatar: { type: AVATAR_TYPE.LOCAL, src: nancyImage },
+    name: 'Zhaofeng Wu',
+    url: 'https://zhaofengwu.github.io/',
+    affiliation: 'OpenAI',
+    focus: 'Reinforcement Learning',
+    avatar: { type: AVATAR_TYPE.LOCAL, src: zhaofengImage },
   },
   {
     id: 'jie-sophia-gao',
     roles: [PERSON_ROLE.ORGANIZER],
     name: 'Jie (Sophia) Gao',
+    scheduleName: 'Sophia Gao',
     url: 'https://gaojie058.github.io/',
     affiliation: 'Johns Hopkins University',
     focus: 'Human-AI Collaboration',
     avatar: {
       type: AVATAR_TYPE.REMOTE,
-      src: 'https://gaojie058.github.io/assets/images/photos/portrait.jpg',
+      src: 'https://gaojie058.github.io/assets/images/photos/portrait_final.jpg',
     },
   },
   {
@@ -164,7 +167,7 @@ const people = [
     roles: [PERSON_ROLE.ORGANIZER],
     name: 'Boyuan Zheng',
     url: 'https://boyuanzheng010.github.io/',
-    affiliation: 'xAI',
+    affiliation: 'OpenAI',
     focus: 'Web Agents & Safety',
     avatar: { type: AVATAR_TYPE.LOCAL, src: boyuanImage },
   },
@@ -197,18 +200,6 @@ const people = [
     affiliation: 'Johns Hopkins University',
     focus: 'Human-AI Alignment',
     avatar: { type: AVATAR_TYPE.LOCAL, src: jentseImage },
-  },
-  {
-    id: 'ziang-xiao',
-    roles: [PERSON_ROLE.ADVISOR],
-    name: 'Ziang Xiao',
-    url: 'https://www.cs.jhu.edu/faculty/ziang-xiao/',
-    affiliation: 'Johns Hopkins University',
-    focus: 'Human-AI Interaction',
-    avatar: {
-      type: AVATAR_TYPE.REMOTE,
-      src: 'https://www.cs.jhu.edu/wp-content/uploads/2022/11/Ziang-Xiao-square-1.jpeg',
-    },
   },
 ];
 

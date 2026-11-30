@@ -1,4 +1,4 @@
-import { pcAndReviewers } from '../data/siteData';
+import CommitteeList from '../components/CommitteeList';
 import renderPage from './renderPage';
 
 renderPage('/committee/', {
@@ -8,11 +8,7 @@ renderPage('/committee/', {
     <section>
       <div className="container">
         <p className="lead">We sincerely thank all our program committee members and reviewers for their time and thoughtful reviews.</p>
-        <ul className="name-list">
-          {pcAndReviewers.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+        <CommitteeList />
       </div>
     </section>
   ),
