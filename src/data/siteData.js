@@ -14,7 +14,14 @@ export const speakerSection = Object.freeze({
 // comma-separates them.
 export const schedule = [
   { time: "08:00–08:10", title: "Opening Remarks" },
-  { time: "08:10–08:45", title: "Keynote", speaker: "Armando Solar-Lezama", detail: "Talk title to be announced" },
+  {
+    time: "08:10–08:45",
+    title: "Keynote",
+    speaker: "Armando Solar-Lezama",
+    detail: "Promoting autonomy without losing control",
+    abstract: "The ability to write code has given agents enormous power to devise new and clever solutions to difficult problems, but this flexibility creates problems of control, how do we ensure that the code they write is consistent with what we want? In this talk I will describe some of my group's efforts to support the creation of flexible agents without losing control of their actions.",
+    bio: "Armando Solar-Lezama is the Distinguished Professor of Computing at the MIT Schwarzman College of Computing and currently serves as Associate Director and COO of the Computer Science and Artificial Intelligence Laboratory (CSAIL). He also leads the Computer Aided Programming group which he started after arriving at MIT. He is best known for his work on program synthesis, which in the early 2000s first showed the possibility of using automated reasoning techniques to get machines to generate challenging pieces of code with strong correctness guarantees. In the subsequent two decades, his work has demonstrated how the ability to generate code can impact a number of domains beyond software engineering, including education by supporting automated tutoring, computer aided design, robotics and even linguistics. His work has been recognized with a number of distinguished paper awards as well as with the Robin Milner Young Researcher Award given by ACM SIGPLAN.",
+  },
   {
     time: "08:45–09:20",
     title: "Keynote",
