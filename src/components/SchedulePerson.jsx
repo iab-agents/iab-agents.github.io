@@ -1,6 +1,7 @@
 import Avatar from './Avatar';
 import { AVATAR_TYPE, peopleRepository } from '../data/peopleRepository';
 import david from '../../img/schedule/david-guzman-piedrahita.jpg';
+import eilam from '../../img/schedule/eilam-shapira.jpg';
 import gajus from '../../img/schedule/gajus-kuizinas.jpg';
 import gloria from '../../img/schedule/gloria-bryant.jpg';
 import jessica from '../../img/schedule/jessica-tang.jpg';
@@ -13,6 +14,7 @@ const profiles = new Map(peopleRepository.map(person => [person.scheduleName ?? 
 
 const scheduleGuests = [
   ['David Guzman Piedrahita', 'https://davidguzmanp.github.io/', david],
+  ['Eilam Shapira', 'https://eilamshapira.com/', eilam],
   ['Gajus Kuizinas', 'https://gajus.com/', gajus],
   ['Gloria F. Bryant', 'https://github.com/glo26', gloria],
   ['Jessica Tang', 'https://jessicaxtang.github.io/', jessica],

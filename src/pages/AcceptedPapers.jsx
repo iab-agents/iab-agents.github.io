@@ -94,7 +94,7 @@ function PaperList({ papers }) {
           {authors && <span className="paper-authors">{authors}</span>}
           {track && <span className="paper-track">{track}</span>}
           {abstract && (
-            <details className="paper-abstract" open>
+            <details className="detail-bubble paper-abstract" open>
               <summary>Abstract</summary>
               <p>{abstract}</p>
             </details>

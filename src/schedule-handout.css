@@ -1,0 +1,94 @@
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+.schedule-print-header { display: none; }
+
+@page workshop-schedule {
+  size: portrait;
+  margin: 7mm;
+}
+
+@media print {
+  .printing-schedule { page: workshop-schedule; }
+  .printing-schedule::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    border: 0.6pt solid #a29b9c;
+    pointer-events: none;
+  }
+  .printing-schedule #root > :not(main),
+  .printing-schedule main > :not(#schedule),
+  .printing-schedule .schedule-heading,
+  .printing-schedule #schedule details,
+  .printing-schedule .sch-logistics,
+  .printing-schedule .sch-affiliation,
+  .printing-schedule .dinner-signup,
+  .printing-schedule .schedule-person [data-avatar-type],
+  .printing-schedule .schedule-list li::before,
+  .printing-schedule .schedule-list li::after { display: none; }
+
+  .printing-schedule #schedule,
+  .printing-schedule #schedule > .container { max-width: none; padding: 0; }
+  .printing-schedule #schedule {
+    --print-accent: #693448;
+    --print-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    padding: 5mm 7mm;
+    color: #242025;
+    font: 10.5pt/1.23 'Helvetica Neue', Arial, sans-serif;
+  }
+  .printing-schedule .schedule-print-header {
+    display: block;
+    margin-bottom: 4pt;
+    padding-bottom: 8pt;
+    border-bottom: .85pt solid #574951;
+  }
+  .printing-schedule .print-edition {
+    display: flex;
+    justify-content: space-between;
+    gap: 8pt;
+    color: var(--print-accent);
+    font: 500 8pt/1.2 var(--print-mono);
+    letter-spacing: .045em;
+    text-transform: uppercase;
+  }
+  .printing-schedule .schedule-print-header h2 {
+    margin: 6pt 0 3pt;
+    color: #262026;
+    font: 400 40pt/1.04 'Instrument Serif', Georgia, serif;
+    letter-spacing: -.025em;
+  }
+  .printing-schedule .schedule-print-header h2 em { margin-inline-start: .055em; color: var(--print-accent); font-style: italic; }
+  .printing-schedule .schedule-print-header p { margin: 0; color: #484149; font-size: 9.5pt; }
+  .printing-schedule .schedule-list,
+  .printing-schedule .sch-talks { list-style: none; margin: 0; padding: 0; }
+  .printing-schedule .schedule-list > li {
+    position: static;
+    padding: 3.1pt 0;
+    border-bottom: .45pt solid #dcd7d9;
+    break-inside: avoid;
+  }
+  .printing-schedule .sch {
+    display: grid;
+    grid-template-columns: 68pt minmax(0, 1fr);
+    gap: 6pt;
+    align-items: baseline;
+  }
+  .printing-schedule .sch-time {
+    color: var(--print-accent);
+    font: 500 9pt/1.24 var(--print-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+  .printing-schedule .schedule-list > li > .sch > .sch-time { color: var(--print-accent); font-weight: 500; }
+  .printing-schedule .sch-desc > strong { font-weight: 600; }
+  .printing-schedule .sch-desc p { margin: 1pt 0 0; color: #49424a; font-size: 9.4pt; }
+  .printing-schedule .sch-desc a { color: inherit; }
+  .printing-schedule .schedule-person { display: inline; vertical-align: baseline; line-height: inherit; }
+  .printing-schedule .sch-talks { margin: 2pt 0 0 10pt; }
+  .printing-schedule .sch-talks > li { padding: 1.5pt 0; font-size: 9.5pt; }
+  .printing-schedule .sch-meta, .printing-schedule .sch-talks .sch-time { color: #534c54; font-size: 8.8pt; }
+  .printing-schedule .sch-talks .sch-meta { display: inline-block; margin-inline-start: .18em; }
+  .printing-schedule .sch-talks .sch-meta:not(:empty)::before { content: " · "; }
+}

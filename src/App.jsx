@@ -1,9 +1,11 @@
 import { Children, useEffect, useState } from 'react';
+import SchedulePrintHeader from './components/ScheduleHandout';
 import abakaLogo from '../img/abaka-logo.svg';
 import contraLabsLogo from '../img/contra-labs.png';
 import deepmindLogo from '../img/google-deepmind.png';
 import googleLogo from '../img/google.png';
 import heroImage from '../img/hero.png';
+import necLogo from '../img/nec-logo.png';
 import salesforceLogo from '../img/Salesforce-Logo.png';
 import CommitteeList from './components/CommitteeList';
 import Footer from './components/Footer';
@@ -40,6 +42,9 @@ import {
 const speakers = getPeopleByRole(PERSON_ROLE.SPEAKER);
 const organizers = getPeopleByRole(PERSON_ROLE.ORGANIZER);
 
+const workshopDate = 'Sat, 12 Dec 2026';
+const workshopVenue = 'ICC Sydney, Australia · Rooms C3.4 & C3.5';
+
 function Hero() {
   return (
     <header id="top" className="hero">
@@ -50,12 +55,12 @@ function Hero() {
         <div className="subtitle">Human-Centered Interpretation for Understanding Agents, Humans, and Interaction</div>
         <div className="event-details">
           <p className="event-when">
-            <time className="event-date" dateTime="2026-12-12">Sat, 12 Dec 2026</time>
+            <time className="event-date" dateTime="2026-12-12">{workshopDate}</time>
             <span className="event-hours">
               <time dateTime="2026-12-12T08:00:00+11:00">08:00</time>–<time dateTime="2026-12-12T17:00:00+11:00">17:00</time> AEDT
             </span>
           </p>
-          <p className="event-place">ICC Sydney, Australia · Rooms C3.4 &amp; C3.5</p>
+          <p className="event-place">{workshopVenue}</p>
           <div className="event-links">
             <a href="https://neurips.cc/virtual/2026/loc/sydney/workshop/137495">Official NeurIPS page</a>
             <a href="/accepted-papers/">Accepted papers</a>
@@ -132,6 +137,10 @@ function News() {
       <div className="container">
         <h2>News</h2>
         <NewsList>
+          <li>
+            <span className="date">Dec 2, 2026</span>
+            <span>With support from <a href="https://deepmind.google/" target="_blank" rel="noopener noreferrer">Google DeepMind</a>, <a href="https://www.abaka.ai/" target="_blank" rel="noopener noreferrer">Abaka AI</a>, and <a href="https://contralabs.com/creative-human-data" target="_blank" rel="noopener noreferrer">Contra Labs</a>, the IAB Workshop at NeurIPS 2026 has awarded travel grants to Christopher Denq (Independent), Lehan Dong (Johns Hopkins University), Oscar Michele Norelli (Sapienza University of Rome), Tamara Stojanovska (Ruhr University Bochum and UA Ruhr Research Center for Trustworthy AI), Zhen Xu (Columbia University), and Sunny Zhang (University of Toronto).</span>
+          </li>
           <li>
             <span className="date">Nov 30, 2026</span>
             <span>The <a href="/accepted-papers/">Accepted Papers</a> and <a href="/committee/">Program Committee &amp; Reviewers</a> pages are now available.</span>
@@ -247,84 +256,133 @@ function Speakers() {
 
 const papersById = new Map(acceptedPapers.map((paper) => [paper.id, paper]));
 
+function ScheduleEntry({ session }) {
+  return (
+    <li>
+      <div className="sch">
+        <span className="sch-time">{session.time}</span>
+        <div className="sch-desc">
+          <strong>
+            {session.title}
+            {session.speaker && <> · <SchedulePerson name={session.speaker} /></>}
+          </strong>
+          {session.format && <span className="sch-meta"> · {session.format}</span>}
+          {session.hosts && (
+            <p>
+              {session.hosts.length === 1 ? 'Host' : 'Co-moderators'} · {session.hosts.map((name, index) => (
+                <span key={name}>
+                  {index > 0 && ' and '}
+                  <SchedulePerson name={name} />
+                </span>
+              ))}
+            </p>
+          )}
+          {session.panelists && (
+            <p>
+              Panelists · {session.panelists.map(({ name, affiliation, url }, index) => (
+                <span key={name}>
+                  {index > 0 && ', '}
+                  <SchedulePerson name={name} url={url} /><span className="sch-affiliation"> ({affiliation})</span>
+                </span>
+              ))}
+            </p>
+          )}
+          {session.detail && <p className={session.speaker ? undefined : 'sch-logistics'}>{session.detail}</p>}
+          {session.rsvpUrl && (
+            <p className="sch-logistics">
+              <a className="dinner-signup" href={session.rsvpUrl} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 192 192" width="1.1em" height="1.1em" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" fillRule="evenodd" d="M163.537 13.343c6.518 3.486 11.634 8.602 15.12 15.12C182.143 34.982 184 41.447 184 59.278v73.444c0 17.83-1.857 24.296-5.343 30.815-3.486 6.518-8.602 11.634-15.12 15.12-6.519 3.486-12.984 5.343-30.815 5.343H59.278c-17.83 0-24.296-1.857-30.815-5.343-6.518-3.486-11.634-8.602-15.12-15.12-3.445-6.442-5.3-12.832-5.342-30.19L8 59.277c0-17.83 1.857-24.295 5.343-30.814s8.602-11.634 15.12-15.12c6.442-3.445 12.832-5.3 30.19-5.342L132.723 8c17.83 0 24.295 1.857 30.814 5.343M96.5 29c0 36.994-29.782 67-66.5 67 36.718 0 66.5 30.006 66.5 67 0-36.994 29.782-67 66.5-67-36.718 0-66.5-30.006-66.5-67" />
+                </svg>
+                Sign up for dinner on Luma
+              </a>
+            </p>
+          )}
+          {session.abstract && (
+            <details className="detail-bubble" open>
+              <summary>Abstract</summary>
+              <p>{session.abstract}</p>
+            </details>
+          )}
+          {session.bio && (
+            <details className="detail-bubble speaker-bio" open>
+              <summary>Speaker Bio</summary>
+              <p>{session.bio}</p>
+            </details>
+          )}
+        </div>
+      </div>
+      {session.talks && (
+        <ol className="sch-talks" role="list" aria-label={session.title}>
+          {session.talks.map((talk) => {
+            const paper = papersById.get(talk.paperId);
+            const firstAuthor = talk.firstAuthorUrl && paper?.authors?.split(',')[0].trim();
+            const details = [talk.format, talk.timePending && 'Time to be confirmed'].filter(Boolean).join(' · ');
+            return (
+              <li className="sch" key={talk.paperId}>
+                <span className="sch-time">{talk.time}</span>
+                <div className="sch-desc">
+                  <a
+                    href={paperFullTextUrl(paper?.forumUrl) ?? `/accepted-papers/#${talk.paperId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {paper?.title ?? talk.paperId}
+                  </a>
+                  <p className="sch-meta">
+                    {talk.presenter && <SchedulePerson name={talk.presenter} />}
+                    {firstAuthor && <SchedulePerson name={firstAuthor} url={talk.firstAuthorUrl} />}
+                    {(talk.presenter || firstAuthor) && details && ' · '}
+                    {details}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </li>
+  );
+}
+
 function Schedule() {
+  async function printSchedule({ currentTarget: button }) {
+    button.disabled = true;
+    try {
+      await Promise.allSettled([
+        document.fonts.load('400 40pt "Instrument Serif"'),
+        document.fonts.load('italic 400 40pt "Instrument Serif"'),
+        document.fonts.load('500 9pt "IBM Plex Mono"'),
+      ]);
+    } finally {
+      button.disabled = false;
+    }
+    const pageTitle = document.title;
+    document.body.classList.add('printing-schedule');
+    document.title = 'IAB at NeurIPS 2026 - Workshop Schedule';
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-schedule');
+      document.title = pageTitle;
+    }, { once: true });
+    window.print();
+  }
+
   return (
     <section id="schedule">
       <div className="container">
-        <h2>Schedule</h2>
+        <div className="schedule-heading">
+          <h2>Schedule</h2>
+          <button type="button" className="schedule-print-button" onClick={printSchedule}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3" />
+              <path d="M7 14h10v7H7zM17 11h1" />
+            </svg>
+            Print / Save PDF
+          </button>
+        </div>
+        <SchedulePrintHeader date={workshopDate} venue={workshopVenue} />
         <ol className="schedule-list" role="list" aria-label="Workshop schedule">
-          {schedule.map((session) => (
-            <li key={session.time}>
-              <div className="sch">
-                <span className="sch-time">{session.time}</span>
-                <div className="sch-desc">
-                  <strong>
-                    {session.title}
-                    {session.speaker && <> · <SchedulePerson name={session.speaker} /></>}
-                  </strong>
-                  {session.format && <span className="sch-meta"> · {session.format}</span>}
-                  {session.rsvpUrl && <p><a href={session.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP on Luma</a></p>}
-                  {session.hosts && (
-                    <p>
-                      {session.hosts.length === 1 ? 'Host' : 'Co-moderators'} · {session.hosts.map((name, index) => (
-                        <span key={name}>
-                          {index > 0 && ' and '}
-                          <SchedulePerson name={name} />
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                  {session.panelists && (
-                    <p>
-                      Panelists · {session.panelists.map(({ name, affiliation, url }, index) => (
-                        <span key={name}>
-                          {index > 0 && ', '}
-                          <SchedulePerson name={name} url={url} /> ({affiliation})
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                  {session.detail && <p>{session.detail}</p>}
-                  {session.abstract && (
-                    <details className="keynote-details" open>
-                      <summary>Abstract and speaker bio</summary>
-                      <p>{session.abstract}</p>
-                      <p><strong>Speaker bio.</strong> {session.bio}</p>
-                    </details>
-                  )}
-                </div>
-              </div>
-              {session.talks && (
-                <ol className="sch-talks" role="list" aria-label={session.title}>
-                  {session.talks.map((talk) => {
-                    const paper = papersById.get(talk.paperId);
-                    const firstAuthor = talk.firstAuthorUrl && paper?.authors?.split(',')[0].trim();
-                    const details = [talk.format, talk.timePending && 'Time to be confirmed'].filter(Boolean).join(' · ');
-                    return (
-                      <li className="sch" key={talk.paperId}>
-                        <span className="sch-time">{talk.time}</span>
-                        <div className="sch-desc">
-                          <a
-                            href={paperFullTextUrl(paper?.forumUrl) ?? `/accepted-papers/#${talk.paperId}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {paper?.title ?? talk.paperId}
-                          </a>
-                          <p className="sch-meta">
-                            {talk.presenter && <SchedulePerson name={talk.presenter} />}
-                            {firstAuthor && <SchedulePerson name={firstAuthor} url={talk.firstAuthorUrl} />}
-                            {(talk.presenter || firstAuthor) && details && ' · '}
-                            {details}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-            </li>
-          ))}
+          {schedule.map(session => <ScheduleEntry key={session.time} session={session} />)}
         </ol>
       </div>
     </section>
@@ -481,6 +539,9 @@ function CompetitionSponsorLogos() {
       </a>
       <a className="sponsor-card sponsor-card--plain" href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">
         <img className="sponsor-logo--xlarge" src={salesforceLogo} alt="Salesforce" />
+      </a>
+      <a className="sponsor-card sponsor-card--plain" href="https://www.nec.com/" target="_blank" rel="noopener noreferrer">
+        <img className="sponsor-logo--wordmark" src={necLogo} alt="NEC" />
       </a>
     </>
   );

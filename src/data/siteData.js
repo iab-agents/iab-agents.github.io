@@ -103,7 +103,7 @@ export const schedule = [
       },
     ],
   },
-  { time: "14:36–14:48", title: "GLEE Competition: Setup & Findings" },
+  { time: "14:36–14:48", title: "GLEE Competition: Setup & Findings", speaker: "Eilam Shapira" },
   { time: "14:48–15:00", title: "Transition / Buffer" },
   {
     time: "15:00–15:40",
@@ -124,8 +124,9 @@ export const schedule = [
   { time: "16:40–17:00", title: "Best Paper Award + Closing Remarks" },
   {
     time: "17:30–19:30",
-    title: "Post-workshop dinner",
+    title: "IAB @ NeurIPS 2026 — After Workshop Dinner",
     format: "In person",
+    detail: "40 free spots for workshop authors and speakers. Extra spots may be considered but not guaranteed.",
     rsvpUrl: "https://luma.com/hitcwrw4",
   },
 ];
