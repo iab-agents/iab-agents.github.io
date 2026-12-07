@@ -99,7 +99,6 @@ const people = [
     id: 'zhaofeng-wu',
     roles: [PERSON_ROLE.SPEAKER],
     name: 'Zhaofeng Wu',
-    tentative: true,
     url: 'https://zhaofengwu.github.io/',
     affiliation: 'OpenAI',
     focus: 'Reinforcement Learning',
