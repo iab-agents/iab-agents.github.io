@@ -22,6 +22,7 @@ import {
   cfpCategories,
   competitionCfpUrl,
   competitionOpenReviewUrl,
+  competitionPapers,
   competitionTeam,
   competitionUrl,
   ethicsNote,
@@ -254,7 +255,52 @@ function Speakers() {
   );
 }
 
-const papersById = new Map(acceptedPapers.map((paper) => [paper.id, paper]));
+const papersById = new Map(
+  [...acceptedPapers, ...competitionPapers].map((paper) => [paper.id, paper]),
+);
+
+const POSTERS_VISIBLE = 10;
+
+function SchedulePosterList({ posters }) {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? posters : posters.slice(0, POSTERS_VISIBLE);
+  const hidden = posters.length - POSTERS_VISIBLE;
+
+  return (
+    <details className="detail-bubble sch-posters" open>
+      <summary>Posters ({posters.length} papers)</summary>
+      <ol className="sch-poster-list">
+        {visible.map((paperId) => {
+          const paper = papersById.get(paperId);
+          return (
+            <li key={paperId}>
+              <a
+                href={paperFullTextUrl(paper?.forumUrl) ?? `/accepted-papers/#${paperId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {paper?.title ?? paperId}
+              </a>
+              {paper?.authors && <span className="sch-poster-authors">{paper.authors}</span>}
+            </li>
+          );
+        })}
+      </ol>
+      {hidden > 0 && (
+        <div className="sch-poster-actions">
+          <button
+            className="news-toggle sch-poster-toggle"
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+          >
+            {expanded ? 'Show less' : `Show all ${posters.length} papers`}
+          </button>
+        </div>
+      )}
+    </details>
+  );
+}
 
 function ScheduleEntry({ session }) {
   return (
@@ -310,6 +356,7 @@ function ScheduleEntry({ session }) {
               <p>{session.bio}</p>
             </details>
           )}
+          {session.posters && <SchedulePosterList posters={session.posters} />}
         </div>
       </div>
       {session.talks && (

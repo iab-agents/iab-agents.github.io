@@ -1562,6 +1562,44 @@ section .lead {
   overflow-wrap: anywhere;
 }
 
+.sch-poster-list {
+  margin: 0;
+  padding: 0 clamp(0.875rem, 2vw, 1.25rem) 0.75rem;
+  list-style: none;
+}
+
+.sch-poster-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--bubble-border);
+  line-height: var(--leading-compact);
+}
+
+.sch-poster-list > li:first-child {
+  padding-top: 0.2rem;
+  border-top: 0;
+}
+
+.sch-poster-list a {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.sch-poster-authors {
+  color: var(--text-secondary);
+  font-size: var(--type-meta);
+}
+
+.sch-poster-actions {
+  padding: 0.2rem clamp(0.875rem, 2vw, 1.25rem) 0.85rem;
+}
+
+.sch-poster-toggle {
+  margin-top: 0;
+}
+
 .competition-overview {
   margin-bottom: 1.5rem;
 }
