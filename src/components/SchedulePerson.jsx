@@ -20,6 +20,7 @@ const scheduleGuests = [
   ['Jessica Tang', 'https://jessicaxtang.github.io/', jessica],
   ['Kyungyoon Jung', null, kyungyoon],
   ['Lakshya Narula', 'https://lakshyanarula.netlify.app/', lakshya],
+  ['Sherry Moore', 'https://scholar.google.com/citations?user=nb8wjsoAAAAJ&hl=en'],
   ['Wenhao Lu', 'https://lukaswill.github.io/', wenhao],
 ];
 
