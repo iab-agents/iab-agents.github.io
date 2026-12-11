@@ -102,8 +102,8 @@ export const schedule = [
       {
         time: "14:12–14:24",
         paperId: "IAB-056",
+        presenter: "Sherry Moore",
         format: "In person",
-        firstAuthorUrl: "https://ridaqadri.net/",
       },
       {
         time: "14:24–14:30",
